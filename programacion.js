@@ -62,28 +62,18 @@ const PROGRAMACION = [
 
   // ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ COPIAR DESDE AQUÍ ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
   {
-    hora: "20:00",
-    dia: 12,
+    hora: "15:42",
+    dia: 11,
     mes: 7,
     anio: 2026,
 
-    video: "videos/ejemplo.mp4",
+    video: "videos/CONTINUA RTVU.mp4",
 
     titulo: "Nombre del programa",
     mosca: "moscas/programa.png",
   },
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ HASTA AQUÍ ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
-
-  // Ejemplo de un segundo programa, sin mosca propia y sin título:
-  {
-    hora: "22:30",
-    dia: 12,
-    mes: 7,
-    anio: 2026,
-
-    video: "videos/pelicula.mp4",
-  },
 
 
 ];
