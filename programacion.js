@@ -62,12 +62,12 @@ const PROGRAMACION = [
 
   // ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ COPIAR DESDE AQUÍ ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
   {
-    hora: "15:48",
+    hora: "15:50",
     dia: 11,
     mes: 7,
     anio: 2026,
 
-    video: "videos/CONTINUA RTVU.mp4",
+    video: "videos/CONTINUA-RTVU.mp4",
 
     titulo: "",
     mosca: "moscas/RTVU_A_monograma.png",
