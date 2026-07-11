@@ -69,8 +69,8 @@ const PROGRAMACION = [
 
     video: "videos/CONTINUA RTVU.mp4",
 
-    titulo: "Nombre del programa",
-    mosca: "moscas/programa.png",
+    titulo: "",
+    mosca: "moscas/RTVU_A_monograma.png",
   },
   // ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲ HASTA AQUÍ ▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲▲
 
