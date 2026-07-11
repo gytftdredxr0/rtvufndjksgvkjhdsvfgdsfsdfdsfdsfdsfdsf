@@ -14,16 +14,16 @@
 const CANAL = {
 
   // Nombre que aparece en la pantalla de entrada.
-  nombre: "CANAL 1",
+  nombre: "RTVU",
 
   // Mosca del CANAL: se ve durante toda la emisión.
   // Sube la imagen (png con fondo transparente) a la carpeta "moscas".
   // Si no quieres mosca de canal, deja las comillas vacías: ""
-  moscaCanal: "moscas/canal.png",
+  moscaCanal: "moscas/RTVU_A_monograma.png",
 
   // Dónde se coloca cada mosca. Opciones válidas:
   // "arriba-izquierda"  "arriba-derecha"  "abajo-izquierda"  "abajo-derecha"
-  posicionMoscaCanal: "arriba-derecha",
+  posicionMoscaCanal: "abajo-derecha",
   posicionMoscaPrograma: "arriba-izquierda",
 
   // Tamaño de las moscas, en porcentaje del ancho de la pantalla.
