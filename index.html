@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Canal</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@400;700;900&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+
+<style>
+  :root {
+    --tinta:   #0B1020;
+    --tinta-2: #141B31;
+    --ambar:   #E8B14C;
+    --crema:   #F2EDE3;
+    --gris:    #6C7590;
+    --emision: #D6452B;
+  }
+
+  * { box-sizing: border-box; }
+
+  html, body {
+    margin: 0;
+    height: 100%;
+    background: #000;
+    overflow: hidden;
+    font-family: "IBM Plex Mono", ui-monospace, monospace;
+    color: var(--crema);
+  }
+
+  /* ---------- La pantalla ---------- */
+
+  #pantalla { position: fixed; inset: 0; }
+
+  #tv {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    background: #000;
+    display: block;
+  }
+
+  /* ---------- Moscas ---------- */
+
+  .mosca {
+    position: absolute;
+    pointer-events: none;
+    opacity: .88;
+    filter: drop-shadow(0 2px 6px rgba(0,0,0,.5));
+  }
+  .arriba-izquierda { top: 3.5%;    left: 3%; }
+  .arriba-derecha   { top: 3.5%;    right: 3%; }
+  .abajo-izquierda  { bottom: 3.5%; left: 3%; }
+  .abajo-derecha    { bottom: 3.5%; right: 3%; }
+
+  /* ---------- Rótulo del programa ---------- */
+
+  #rotulo {
+    position: absolute;
+    left: 3%;
+    bottom: 8%;
+    max-width: 60%;
+    padding: .55rem 1.1rem .45rem;
+    background: var(--tinta);
+    border-left: 4px solid var(--ambar);
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 700;
+    font-size: clamp(1.3rem, 3.4vw, 2.6rem);
+    letter-spacing: .02em;
+    line-height: 1.1;
+    text-transform: uppercase;
+    animation: entra .5s ease-out;
+  }
+  @keyframes entra { from { opacity: 0; transform: translateX(-12px); } }
+
+  /* ---------- Carta de ajuste (cuando no hay emisión) ---------- */
+
+  #carta {
+    position: absolute;
+    inset: 0;
+    background: var(--tinta);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 1.6rem;
+    text-align: center;
+    padding: 2rem;
+  }
+
+  /* Barras: la firma de la pantalla. Colores del canal, no arcoíris. */
+  #barras {
+    width: min(70vw, 520px);
+    height: 84px;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    border: 1px solid rgba(242,237,227,.18);
+  }
+  #barras span:nth-child(1) { background: var(--crema); }
+  #barras span:nth-child(2) { background: var(--ambar); }
+  #barras span:nth-child(3) { background: #8E9BB8; }
+  #barras span:nth-child(4) { background: var(--gris); }
+  #barras span:nth-child(5) { background: #3A4463; }
+  #barras span:nth-child(6) { background: var(--tinta-2); }
+  #barras span:nth-child(7) { background: var(--emision); }
+
+  #reloj-carta {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 900;
+    font-size: clamp(4rem, 16vw, 10rem);
+    line-height: .8;
+    letter-spacing: -.01em;
+    color: var(--ambar);
+    font-variant-numeric: tabular-nums;
+  }
+
+  #carta p {
+    margin: 0;
+    font-size: .82rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  #carta-proximo { color: var(--crema); letter-spacing: .08em; }
+
+  /* Barrido lento, muy tenue. */
+  #barrido {
+    position: absolute;
+    inset: 0;
+    pointer-events: none;
+    background: linear-gradient(transparent 0%, rgba(242,237,227,.05) 50%, transparent 100%);
+    background-size: 100% 240px;
+    animation: barre 7s linear infinite;
+  }
+  @keyframes barre { from { background-position: 0 -240px; } to { background-position: 0 100vh; } }
+
+  /* ---------- Pantalla de entrada ---------- */
+
+  #entrada {
+    position: fixed;
+    inset: 0;
+    z-index: 10;
+    background: var(--tinta);
+    display: grid;
+    place-content: center;
+    justify-items: center;
+    gap: 2rem;
+    padding: 2rem;
+    text-align: center;
+  }
+
+  #nombre-canal {
+    font-family: "Big Shoulders Display", sans-serif;
+    font-weight: 900;
+    font-size: clamp(3rem, 13vw, 8rem);
+    line-height: .85;
+    letter-spacing: .01em;
+    text-transform: uppercase;
+    margin: 0;
+  }
+
+  #entrada .pie {
+    display: flex;
+    align-items: center;
+    gap: .7rem;
+    font-size: .78rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--gris);
+  }
+  .punto {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    background: var(--emision);
+    animation: late 2s ease-in-out infinite;
+  }
+  @keyframes late { 50% { opacity: .25; } }
+
+  #entrar {
+    font: inherit;
+    font-size: .85rem;
+    letter-spacing: .2em;
+    text-transform: uppercase;
+    padding: 1rem 2.4rem;
+    color: var(--tinta);
+    background: var(--ambar);
+    border: 0;
+    cursor: pointer;
+    transition: transform .15s ease;
+  }
+  #entrar:hover  { transform: translateY(-2px); }
+  #entrar:focus-visible { outline: 3px solid var(--crema); outline-offset: 4px; }
+
+  #reloj-entrada {
+    font-variant-numeric: tabular-nums;
+    color: var(--gris);
+    letter-spacing: .1em;
+  }
+
+  [hidden] { display: none !important; }
+
+  @media (prefers-reduced-motion: reduce) {
+    #barrido, .punto, #rotulo { animation: none; }
+    #entrar { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+  <div id="pantalla">
+    <video id="tv" playsinline muted></video>
+
+    <img id="mosca-canal"    class="mosca" alt="" hidden>
+    <img id="mosca-programa" class="mosca" alt="" hidden>
+
+    <div id="rotulo" hidden></div>
+
+    <div id="carta" hidden>
+      <div id="barras" aria-hidden="true">
+        <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+      </div>
+      <div id="reloj-carta">00:00:00</div>
+      <p>No hay emisión ahora mismo</p>
+      <p id="carta-proximo"></p>
+      <div id="barrido" aria-hidden="true"></div>
+    </div>
+  </div>
+
+  <div id="entrada">
+    <div class="pie"><span class="punto"></span> Emisión continua</div>
+    <h1 id="nombre-canal">Canal</h1>
+    <div id="reloj-entrada">00:00:00</div>
+    <button id="entrar">Ver el canal</button>
+  </div>
+
+  <script src="programacion.js"></script>
+  <script src="reproductor.js"></script>
+</body>
+</html>
