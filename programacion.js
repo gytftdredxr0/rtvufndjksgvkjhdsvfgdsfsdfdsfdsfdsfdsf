@@ -62,7 +62,7 @@ const PROGRAMACION = [
 
   // ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼ COPIAR DESDE AQUÍ ▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼▼
   {
-    hora: "15:45",
+    hora: "15:48",
     dia: 11,
     mes: 7,
     anio: 2026,
