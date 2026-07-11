@@ -67,7 +67,7 @@ const PROGRAMACION = [
     mes: 7,
     anio: 2026,
 
-    video: "videos/CONTINUA-RTVU.mp4",
+    video: "videos/continuartvu.mp4",
 
     titulo: "",
     mosca: "moscas/RTVU_A_monograma.png",
